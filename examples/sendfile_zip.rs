@@ -29,7 +29,7 @@ fn main() -> io::Result<()> {
 
         let zoned = Timestamp::try_from(metadata.modified()?)
             .expect("modification time out of range")
-            .to_zoned(TimeZone::system());
+            .to_zoned_datetime(TimeZone::system());
         let times = FileTimes::try_from(zoned).expect("modification time out of range");
 
         let path = ZipPath::new(path).expect("file name too long");

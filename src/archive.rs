@@ -196,10 +196,10 @@ pub enum InvalidFileTimes {
 }
 
 #[cfg(feature = "jiff")]
-impl TryFrom<jiff::Zoned> for FileTimes {
+impl TryFrom<jiff::ZonedDateTime> for FileTimes {
     type Error = InvalidFileTimes;
 
-    fn try_from(dt: jiff::Zoned) -> Result<Self, Self::Error> {
+    fn try_from(dt: jiff::ZonedDateTime) -> Result<Self, Self::Error> {
         // `u32` rejects instants outside 1970 .. 2106; the civil
         // datetime is taken in the zone, which is what the MS-DOS
         // fields expect.
@@ -1598,7 +1598,7 @@ mod tests {
         // An instant inside both field ranges keeps both representations.
         let zoned = jiff::Timestamp::new(1_773_145_800, 0)
             .unwrap()
-            .to_zoned(jiff::tz::TimeZone::UTC);
+            .to_zoned_datetime(jiff::tz::TimeZone::UTC);
         let times = FileTimes::try_from(zoned).unwrap();
         assert_eq!(
             times.dos(),
@@ -1610,7 +1610,7 @@ mod tests {
         // 2106-02-07 06:28:15 UTC, still a valid MS-DOS date.
         let zoned = jiff::Timestamp::new(i64::from(u32::MAX), 0)
             .unwrap()
-            .to_zoned(jiff::tz::TimeZone::UTC);
+            .to_zoned_datetime(jiff::tz::TimeZone::UTC);
         assert!(FileTimes::try_from(zoned).is_ok());
 
         // One second later the Unix field overflows even though the
@@ -1618,7 +1618,7 @@ mod tests {
         // field's.
         let zoned = jiff::Timestamp::new(i64::from(u32::MAX) + 1, 0)
             .unwrap()
-            .to_zoned(jiff::tz::TimeZone::UTC);
+            .to_zoned_datetime(jiff::tz::TimeZone::UTC);
         assert!(matches!(
             FileTimes::try_from(zoned),
             Err(InvalidFileTimes::UnixTime)
@@ -1633,7 +1633,7 @@ mod tests {
         // DOS field's, not the Unix field's.
         let zoned = jiff::civil::DateTime::new(1975, 6, 15, 0, 0, 0, 0)
             .unwrap()
-            .to_zoned(jiff::tz::TimeZone::UTC)
+            .to_zoned_datetime(jiff::tz::TimeZone::UTC)
             .unwrap();
         assert!(matches!(
             FileTimes::try_from(zoned),

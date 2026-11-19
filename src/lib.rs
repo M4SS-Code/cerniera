@@ -62,7 +62,7 @@
 //!
 //! - **`std`** *(default)* - enables runtime SIMD detection for faster CRC-32.
 //! - **`jiff`** - adds `TryFrom<jiff::civil::DateTime>` for [`MsDosDateTime`]
-//!   and `TryFrom<jiff::Zoned>` for [`FileTimes`].
+//!   and `TryFrom<jiff::ZonedDateTime>` for [`FileTimes`].
 
 #![cfg_attr(not(feature = "std"), no_std)]
 
