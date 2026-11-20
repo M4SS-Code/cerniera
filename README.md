@@ -79,7 +79,7 @@ ultimately depends on the reader that unpacks the archive.
 | Feature | Default | Description |
 |---------|---------|-------------|
 | `std`   | Yes     | Enables runtime SIMD detection for faster CRC-32. Everything works without it. |
-| `jiff`  | No      | Adds `TryFrom<jiff::civil::DateTime>` for `MsDosDateTime` and `TryFrom<jiff::Zoned>` for `FileTimes`. |
+| `jiff`  | No      | Adds `TryFrom<jiff::civil::DateTime>` for `MsDosDateTime` and `TryFrom<jiff::ZonedDateTime>` for `FileTimes`. |
 
 ## License
 
